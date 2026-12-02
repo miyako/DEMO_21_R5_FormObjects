@@ -5,7 +5,12 @@
 #DECLARE($state : Object; $entity : cs.OrderEntity)
 
 var $detail : Object:={entity: $entity; theme: $state.theme}
-var $window : Integer:=Open form window("InputForm"; Movable form dialog box; Horizontally centered; Vertically centered)
+var $window : Integer:=Open form window("InputForm"; Plain form window; Horizontally centered; Vertically centered)
+
+var $x; $y; $right; $bottom : Integer
+GET WINDOW RECT($x; $y; $right; $bottom; $window)
+SET WINDOW RECT($x; $y; $right; $bottom; $window)
+
 DIALOG("InputForm"; $detail)
 CLOSE WINDOW($window)
 
